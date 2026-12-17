@@ -401,7 +401,7 @@ let segPolys=[], ptMarkers=[], curTab='map', syncing=false;
 let sort={key:'rate',dir:-1}, bucketFilter=null, histMode='rate', search='', min3=true;
 
 const RAMP=['#1a9850','#a6d96a','#fee08b','#fdae61','#d73027'];
-const NAT_RATE=0.78;   // U.S. average fatal-crash rate = total crashes / total VMT across all rated segments nationwide, per 100M VMT (0.7785, 2001-2024). Recompute when data changes: sum len(cr) / sum(a*365*24*l/1e8) over every state's segments.json.
+const NAT_RATE=0.88;   // U.S. average fatal-crash rate = total crashes / total VMT across all rated segments nationwide, per 100M VMT (0.8770 after the 12/16/26 divided-highway fix, 2001-2024). Recompute when data changes: sum len(cr) / sum(a*365*24*l/1e8) over every state's segments.json.
 const _rc=RATE_CUTS;
 const RATE_BUCKETS=[{lab:'<'+_rc[0],c:RAMP[0]},{lab:_rc[0]+'–'+_rc[1],c:RAMP[1]},{lab:_rc[1]+'–'+_rc[2],c:RAMP[2]},{lab:_rc[2]+'–'+_rc[3],c:RAMP[3]},{lab:_rc[3]+'+',c:RAMP[4]}];
 const COUNT_BUCKETS=[{lab:'1',c:RAMP[0]},{lab:'2–3',c:RAMP[1]},{lab:'4–6',c:RAMP[2]},{lab:'7–10',c:RAMP[3]},{lab:'11+',c:RAMP[4]}];

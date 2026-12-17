@@ -296,7 +296,7 @@
   </div>
 </div>
 <script>
-const YMIN=2001, YMAX=2024, STATS={"segTotal": 31, "crTotal": 769, "crAssigned": 63, "crLocal": 701, "crUnmatched": 5, "yMin": 2001, "yMax": 2024}, HOTSPOTS={"ped": [{"kind": "ped", "road": "Southern Ave", "loc": "Washington", "cty": "District Of Columbia", "lat": 38.8394, "lon": -76.9779, "n": 5, "e": [[38.8302, -76.9897], [38.8308, -76.9889], [38.8323, -76.9871], [38.8456, -76.9701], [38.8523, -76.9614]], "mi": 2.2, "permi": 2.3, "marks": [[38.87071, -76.93781], [38.83391, -76.98504], [38.8296, -76.99053], [38.83088, -76.98889], [38.83204, -76.9874]]}, {"kind": "ped", "road": "Benning Rd", "loc": "Washington", "cty": "District Of Columbia", "lat": 38.893, "lon": -76.9552, "n": 5, "e": [[38.8981, -76.9718], [38.8972, -76.9654], [38.896, -76.9569], [38.8896, -76.9441], [38.8866, -76.9398]], "mi": 1.9, "permi": 2.6, "marks": [[38.89469, -76.94822], [38.87845, -76.93143], [38.89551, -76.95264], [38.89831, -76.9736], [38.89786, -76.96998]]}, {"kind": "ped", "road": "North Capitol St", "loc": "Washington", "cty": "District Of Columbia", "lat": 38.9237, "lon": -77.009, "n": 4, "e": [[38.91, -77.009], [38.9146, -77.0091], [38.9285, -77.009], [38.9374, -77.009]], "mi": 1.9, "permi": 2.1, "marks": [[38.91078, -77.00907], [38.95095, -77.00891], [38.92391, -77.00911], [38.9092, -77.009]]}]}, CITIES=[["Washington", 38.895, -76.9935, 12], ["Washington, Dc", 38.8937, -76.9966, 12]];
+const YMIN=2001, YMAX=2024, STATS={"segTotal": 24, "crTotal": 769, "crAssigned": 63, "crLocal": 701, "crUnmatched": 5, "yMin": 2001, "yMax": 2024}, HOTSPOTS={"ped": [{"kind": "ped", "road": "Southern Ave", "loc": "Washington", "cty": "District Of Columbia", "lat": 38.8394, "lon": -76.9779, "n": 5, "e": [[38.8302, -76.9897], [38.8308, -76.9889], [38.8323, -76.9871], [38.8456, -76.9701], [38.8523, -76.9614]], "mi": 2.2, "permi": 2.3, "marks": [[38.87071, -76.93781], [38.83391, -76.98504], [38.8296, -76.99053], [38.83088, -76.98889], [38.83204, -76.9874]]}, {"kind": "ped", "road": "Benning Rd", "loc": "Washington", "cty": "District Of Columbia", "lat": 38.893, "lon": -76.9552, "n": 5, "e": [[38.8981, -76.9718], [38.8972, -76.9654], [38.896, -76.9569], [38.8896, -76.9441], [38.8866, -76.9398]], "mi": 1.9, "permi": 2.6, "marks": [[38.89469, -76.94822], [38.87845, -76.93143], [38.89551, -76.95264], [38.89831, -76.9736], [38.89786, -76.96998]]}, {"kind": "ped", "road": "North Capitol St", "loc": "Washington", "cty": "District Of Columbia", "lat": 38.9237, "lon": -77.009, "n": 4, "e": [[38.91, -77.009], [38.9146, -77.0091], [38.9285, -77.009], [38.9374, -77.009]], "mi": 1.9, "permi": 2.1, "marks": [[38.91078, -77.00907], [38.95095, -77.00891], [38.92391, -77.00911], [38.9092, -77.009]]}]}, CITIES=[["Washington", 38.895, -76.9935, 12], ["Washington, Dc", 38.8937, -76.9966, 12]];
 const NM_BOUNDS=[[38.793, -77.071], [38.985, -76.934]];
 // zoomSnap:0 lets fitBounds use a fractional zoom so the state fills the available
 // space exactly (default integer snapping rounds DOWN, leaving it looking zoomed out).
@@ -379,7 +379,7 @@ function highlightSpot(h){ hlLayer.clearLayers();
   const lines = (h.geom && h.geom.length) ? h.geom : [h.e];   // real road geometry, else smoothed line
   lines.forEach(ln=>L.polyline(ln,{color:'#1d6fd8',weight:hlWeight(),opacity:.4,
     lineCap:'round',interactive:false}).addTo(hlLayer)); }
-const RATE_CUTS=[0.1, 0.2, 0.3, 0.4];   // per-state rate color thresholds (scaled to this state's data)
+const RATE_CUTS=[0.3, 0.4, 0.5, 0.6];   // per-state rate color thresholds (scaled to this state's data)
 function rateColor(r,n){ if(!n||r==null) return '#d4d4d4'; const c=RATE_CUTS;
   return r<c[0]?'#1a9850':r<c[1]?'#a6d96a':r<c[2]?'#fee08b':r<c[3]?'#fdae61':'#d73027'; }
 const DOW=['','Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -401,7 +401,7 @@ let segPolys=[], ptMarkers=[], curTab='map', syncing=false;
 let sort={key:'rate',dir:-1}, bucketFilter=null, histMode='rate', search='', min3=true;
 
 const RAMP=['#1a9850','#a6d96a','#fee08b','#fdae61','#d73027'];
-const NAT_RATE=0.78;   // U.S. average fatal-crash rate = total crashes / total VMT across all rated segments nationwide, per 100M VMT (0.7785, 2001-2024). Recompute when data changes: sum len(cr) / sum(a*365*24*l/1e8) over every state's segments.json.
+const NAT_RATE=0.88;   // U.S. average fatal-crash rate = total crashes / total VMT across all rated segments nationwide, per 100M VMT (0.8770 after the 12/16/26 divided-highway fix, 2001-2024). Recompute when data changes: sum len(cr) / sum(a*365*24*l/1e8) over every state's segments.json.
 const _rc=RATE_CUTS;
 const RATE_BUCKETS=[{lab:'<'+_rc[0],c:RAMP[0]},{lab:_rc[0]+'–'+_rc[1],c:RAMP[1]},{lab:_rc[1]+'–'+_rc[2],c:RAMP[2]},{lab:_rc[2]+'–'+_rc[3],c:RAMP[3]},{lab:_rc[3]+'+',c:RAMP[4]}];
 const COUNT_BUCKETS=[{lab:'1',c:RAMP[0]},{lab:'2–3',c:RAMP[1]},{lab:'4–6',c:RAMP[2]},{lab:'7–10',c:RAMP[3]},{lab:'11+',c:RAMP[4]}];
@@ -827,7 +827,7 @@ function renderCoverage(){
     +`<p><b>Limitations</b><br>`
     +`The data cover fatal crashes only, not injuries. Each segment's traffic volume is a single year `
     +`(2024) applied across the full period; where traffic has since grown, the rates shown `
-    +`here are correspondingly overstated. Crashes are placed by the coordinates in the `
+    +`here are correspondingly overstated. The District of Columbia lists the two sides of many divided highways as separate roads in the federal traffic data. This map counts each highway once, using the traffic in both directions. Until December 2026 it treated the two sides as separate roads, which made many divided highways look safer than they are. Crashes are placed by the coordinates in the `
     +`federal record, which are at times imprecise. Some highway crashes are recorded under a local street `
     +`name rather than a route number. Those appear on the map but do not count toward the highway's rate, `
     +`so the rates shown may understate the risk on some roads. And because traffic counts exist only for the signed highway `
